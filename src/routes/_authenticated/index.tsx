@@ -8,6 +8,7 @@ import {
   LayoutGrid,
   LogOut,
   Plus,
+  Repeat,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -24,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import {
   PRIORIDADES,
+  RECORRENCIAS,
   SISTEMAS,
   clearDone,
   createTask,
@@ -82,8 +84,14 @@ function TasksPage() {
   });
 
   const toggle = useMutation({
-    mutationFn: ({ id, done }: { id: string; done: boolean }) => toggleTask(id, done),
-    onSuccess: invalidate,
+    mutationFn: ({ id, done, task }: { id: string; done: boolean; task?: Task }) =>
+      toggleTask(id, done, task),
+    onSuccess: (t) => {
+      if (t && !t.done && t.recorrencia !== "nenhuma" && t.due_date) {
+        toast.success(`Feito! Próxima: ${t.due_date.split("-").reverse().join("/")}`);
+      }
+      invalidate();
+    },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -177,7 +185,7 @@ function TasksPage() {
                 open={openId === t.id}
                 today={today}
                 onOpen={() => setOpenId(openId === t.id ? null : t.id)}
-                onToggle={() => toggle.mutate({ id: t.id, done: true })}
+                onToggle={() => toggle.mutate({ id: t.id, done: true, task: t })}
                 onPatch={(data) => patch.mutate({ id: t.id, data })}
                 onDelete={() => remove.mutate(t.id)}
               />
@@ -289,6 +297,12 @@ function TaskRow({
                 {task.due_date.split("-").reverse().join("/")}
               </span>
             )}
+            {task.recorrencia !== "nenhuma" && (
+              <span className="inline-flex items-center gap-1 text-[10px] text-primary">
+                <Repeat className="w-3 h-3" />
+                {task.recorrencia === "semanal" ? "Semanal" : "Mensal"}
+              </span>
+            )}
             {task.notas && <Circle className="w-1.5 h-1.5 fill-current text-muted-foreground" />}
           </div>
         </button>
@@ -343,6 +357,27 @@ function TaskRow({
               </SelectContent>
             </Select>
           </div>
+          <Select
+            value={task.recorrencia}
+            onValueChange={(v) =>
+              onPatch(
+                v !== "nenhuma" && !task.due_date
+                  ? { recorrencia: v, due_date: today }
+                  : { recorrencia: v },
+              )
+            }
+          >
+            <SelectTrigger className="bg-surface border-border">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {RECORRENCIAS.map((r) => (
+                <SelectItem key={r.id} value={r.id}>
+                  {r.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <div className="flex items-center gap-2">
             <Input
               type="date"

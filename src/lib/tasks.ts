@@ -59,7 +59,35 @@ export async function updateTask(id: string, patch: TaskUpdate) {
   return data;
 }
 
-export async function toggleTask(id: string, done: boolean) {
+export const RECORRENCIAS = [
+  { id: "nenhuma", label: "Não repete" },
+  { id: "semanal", label: "Semanal" },
+  { id: "mensal", label: "Mensal" },
+] as const;
+
+function fmt(d: Date) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function nextDue(from: string | null, rec: string): string {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const base = from ? new Date(from + "T00:00:00") : new Date(today);
+  do {
+    if (rec === "semanal") base.setDate(base.getDate() + 7);
+    else base.setMonth(base.getMonth() + 1);
+  } while (base <= today);
+  return fmt(base);
+}
+
+export async function toggleTask(id: string, done: boolean, task?: Task) {
+  if (done && task && task.recorrencia && task.recorrencia !== "nenhuma") {
+    return updateTask(id, {
+      done: false,
+      done_at: new Date().toISOString(),
+      due_date: nextDue(task.due_date, task.recorrencia),
+    });
+  }
   return updateTask(id, { done, done_at: done ? new Date().toISOString() : null });
 }
 

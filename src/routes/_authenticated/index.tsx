@@ -8,6 +8,7 @@ import {
   LayoutGrid,
   LogOut,
   Plus,
+  Repeat,
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -24,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import {
   PRIORIDADES,
+  RECORRENCIAS,
   SISTEMAS,
   clearDone,
   createTask,
@@ -295,6 +297,12 @@ function TaskRow({
                 {task.due_date.split("-").reverse().join("/")}
               </span>
             )}
+            {task.recorrencia !== "nenhuma" && (
+              <span className="inline-flex items-center gap-1 text-[10px] text-primary">
+                <Repeat className="w-3 h-3" />
+                {task.recorrencia === "semanal" ? "Semanal" : "Mensal"}
+              </span>
+            )}
             {task.notas && <Circle className="w-1.5 h-1.5 fill-current text-muted-foreground" />}
           </div>
         </button>
@@ -349,6 +357,27 @@ function TaskRow({
               </SelectContent>
             </Select>
           </div>
+          <Select
+            value={task.recorrencia}
+            onValueChange={(v) =>
+              onPatch(
+                v !== "nenhuma" && !task.due_date
+                  ? { recorrencia: v, due_date: today }
+                  : { recorrencia: v },
+              )
+            }
+          >
+            <SelectTrigger className="bg-surface border-border">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {RECORRENCIAS.map((r) => (
+                <SelectItem key={r.id} value={r.id}>
+                  {r.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <div className="flex items-center gap-2">
             <Input
               type="date"

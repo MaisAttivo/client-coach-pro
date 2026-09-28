@@ -82,8 +82,14 @@ function TasksPage() {
   });
 
   const toggle = useMutation({
-    mutationFn: ({ id, done }: { id: string; done: boolean }) => toggleTask(id, done),
-    onSuccess: invalidate,
+    mutationFn: ({ id, done, task }: { id: string; done: boolean; task?: Task }) =>
+      toggleTask(id, done, task),
+    onSuccess: (t) => {
+      if (t && !t.done && t.recorrencia !== "nenhuma" && t.due_date) {
+        toast.success(`Feito! Próxima: ${t.due_date.split("-").reverse().join("/")}`);
+      }
+      invalidate();
+    },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -177,7 +183,7 @@ function TasksPage() {
                 open={openId === t.id}
                 today={today}
                 onOpen={() => setOpenId(openId === t.id ? null : t.id)}
-                onToggle={() => toggle.mutate({ id: t.id, done: true })}
+                onToggle={() => toggle.mutate({ id: t.id, done: true, task: t })}
                 onPatch={(data) => patch.mutate({ id: t.id, data })}
                 onDelete={() => remove.mutate(t.id)}
               />

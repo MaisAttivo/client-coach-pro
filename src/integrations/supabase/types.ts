@@ -635,6 +635,7 @@ export type Database = {
           ordem: number
           owner_id: string
           prioridade: number
+          recorrencia: string
           sistema: string
           titulo: string
           updated_at: string
@@ -649,6 +650,7 @@ export type Database = {
           ordem?: number
           owner_id: string
           prioridade?: number
+          recorrencia?: string
           sistema?: string
           titulo: string
           updated_at?: string
@@ -663,6 +665,7 @@ export type Database = {
           ordem?: number
           owner_id?: string
           prioridade?: number
+          recorrencia?: string
           sistema?: string
           titulo?: string
           updated_at?: string

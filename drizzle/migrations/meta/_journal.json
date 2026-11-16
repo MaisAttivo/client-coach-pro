@@ -15,6 +15,13 @@
       "when": 1790599888888,
       "tag": "0001_tasks_recorrencia",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794822567386,
+      "tag": "0002_create_pc_componentes",
+      "breakpoints": true
     }
   ]
 }

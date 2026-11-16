@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Dices, Dumbbell, Home, LogOut, Plus, Wallet } from "lucide-react";
+import { ArrowLeft, Cpu, Dices, Dumbbell, Home, LogOut, Plus, Wallet } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 
@@ -46,6 +46,13 @@ const APPS: AppItem[] = [
     description: "Anúncios dos portais filtrados em tempo real.",
     to: "/imobiliario",
     icon: Home,
+  },
+  {
+    id: "pc",
+    name: "PC Componentes",
+    description: "Vendas, lucro e levantamentos da carteira.",
+    to: "/pc",
+    icon: Cpu,
   },
   {
     id: "jogos",

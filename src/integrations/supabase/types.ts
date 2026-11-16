@@ -449,6 +449,69 @@ export type Database = {
         }
         Relationships: []
       }
+      pc_sales: {
+        Row: {
+          created_at: string
+          data: string
+          descricao: string | null
+          id: string
+          notas: string | null
+          owner_id: string
+          preco_custo: number
+          preco_venda: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          data?: string
+          descricao?: string | null
+          id?: string
+          notas?: string | null
+          owner_id: string
+          preco_custo?: number
+          preco_venda?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          data?: string
+          descricao?: string | null
+          id?: string
+          notas?: string | null
+          owner_id?: string
+          preco_custo?: number
+          preco_venda?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      pc_withdrawals: {
+        Row: {
+          created_at: string
+          data: string
+          id: string
+          notas: string | null
+          owner_id: string
+          valor: number
+        }
+        Insert: {
+          created_at?: string
+          data?: string
+          id?: string
+          notas?: string | null
+          owner_id: string
+          valor?: number
+        }
+        Update: {
+          created_at?: string
+          data?: string
+          id?: string
+          notas?: string | null
+          owner_id?: string
+          valor?: number
+        }
+        Relationships: []
+      }
       pt_clients: {
         Row: {
           ativo: boolean

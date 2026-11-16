@@ -9,40 +9,41 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
-import { Route as AuthenticatedPtRouteImport } from './routes/_authenticated/pt'
-import { Route as AuthenticatedJogosRouteImport } from './routes/_authenticated/jogos'
-import { Route as AuthenticatedImobiliarioRouteImport } from './routes/_authenticated/imobiliario'
-import { Route as AuthenticatedHubRouteImport } from './routes/_authenticated/hub'
 import { Route as AuthenticatedFinancasRouteImport } from './routes/_authenticated/financas'
-import { Route as AuthenticatedPtIndexRouteImport } from './routes/_authenticated/pt.index'
-import { Route as AuthenticatedJogosIndexRouteImport } from './routes/_authenticated/jogos.index'
-import { Route as AuthenticatedImobiliarioIndexRouteImport } from './routes/_authenticated/imobiliario.index'
+import { Route as AuthenticatedHubRouteImport } from './routes/_authenticated/hub'
+import { Route as AuthenticatedImobiliarioRouteImport } from './routes/_authenticated/imobiliario'
+import { Route as AuthenticatedJogosRouteImport } from './routes/_authenticated/jogos'
+import { Route as AuthenticatedPcRouteImport } from './routes/_authenticated/pc'
+import { Route as AuthenticatedPtRouteImport } from './routes/_authenticated/pt'
 import { Route as AuthenticatedFinancasIndexRouteImport } from './routes/_authenticated/financas.index'
-import { Route as ApiPublicImoveisScrapeRouteImport } from './routes/api/public/imoveis-scrape'
-import { Route as AuthenticatedPtTrainingsRouteImport } from './routes/_authenticated/pt.trainings'
-import { Route as AuthenticatedPtReportsRouteImport } from './routes/_authenticated/pt.reports'
-import { Route as AuthenticatedPtPaymentsRouteImport } from './routes/_authenticated/pt.payments'
-import { Route as AuthenticatedPtClientsRouteImport } from './routes/_authenticated/pt.clients'
-import { Route as AuthenticatedJogosQuickstopRouteImport } from './routes/_authenticated/jogos.quickstop'
-import { Route as AuthenticatedJogosMarvelRouteImport } from './routes/_authenticated/jogos.marvel'
-import { Route as AuthenticatedJogosAlbumRouteImport } from './routes/_authenticated/jogos.album'
-import { Route as AuthenticatedImobiliarioConfigRouteImport } from './routes/_authenticated/imobiliario.config'
-import { Route as AuthenticatedFinancasVariaveisRouteImport } from './routes/_authenticated/financas.variaveis'
-import { Route as AuthenticatedFinancasFixasRouteImport } from './routes/_authenticated/financas.fixas'
-import { Route as AuthenticatedFinancasDividasRouteImport } from './routes/_authenticated/financas.dividas'
-import { Route as AuthenticatedFinancasCreditosRouteImport } from './routes/_authenticated/financas.creditos'
 import { Route as AuthenticatedFinancasCategoriasRouteImport } from './routes/_authenticated/financas.categorias'
+import { Route as AuthenticatedFinancasCreditosRouteImport } from './routes/_authenticated/financas.creditos'
+import { Route as AuthenticatedFinancasDividasRouteImport } from './routes/_authenticated/financas.dividas'
+import { Route as AuthenticatedFinancasFixasRouteImport } from './routes/_authenticated/financas.fixas'
+import { Route as AuthenticatedFinancasVariaveisRouteImport } from './routes/_authenticated/financas.variaveis'
+import { Route as AuthenticatedImobiliarioIndexRouteImport } from './routes/_authenticated/imobiliario.index'
+import { Route as AuthenticatedImobiliarioConfigRouteImport } from './routes/_authenticated/imobiliario.config'
+import { Route as AuthenticatedJogosIndexRouteImport } from './routes/_authenticated/jogos.index'
+import { Route as AuthenticatedJogosAlbumRouteImport } from './routes/_authenticated/jogos.album'
+import { Route as AuthenticatedJogosMarvelRouteImport } from './routes/_authenticated/jogos.marvel'
+import { Route as AuthenticatedJogosQuickstopRouteImport } from './routes/_authenticated/jogos.quickstop'
+import { Route as AuthenticatedPtIndexRouteImport } from './routes/_authenticated/pt.index'
+import { Route as AuthenticatedPtClientsRouteImport } from './routes/_authenticated/pt.clients'
+import { Route as AuthenticatedPtPaymentsRouteImport } from './routes/_authenticated/pt.payments'
+import { Route as AuthenticatedPtReportsRouteImport } from './routes/_authenticated/pt.reports'
+import { Route as AuthenticatedPtTrainingsRouteImport } from './routes/_authenticated/pt.trainings'
+import { Route as ApiPublicImoveisScrapeRouteImport } from './routes/api/public/imoveis-scrape'
 
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRoute = AuthenticatedRouteImport.update({
-  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
@@ -50,14 +51,14 @@ const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedPtRoute = AuthenticatedPtRouteImport.update({
-  id: '/pt',
-  path: '/pt',
+const AuthenticatedFinancasRoute = AuthenticatedFinancasRouteImport.update({
+  id: '/financas',
+  path: '/financas',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedJogosRoute = AuthenticatedJogosRouteImport.update({
-  id: '/jogos',
-  path: '/jogos',
+const AuthenticatedHubRoute = AuthenticatedHubRouteImport.update({
+  id: '/hub',
+  path: '/hub',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedImobiliarioRoute =
@@ -66,109 +67,25 @@ const AuthenticatedImobiliarioRoute =
     path: '/imobiliario',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
-const AuthenticatedHubRoute = AuthenticatedHubRouteImport.update({
-  id: '/hub',
-  path: '/hub',
+const AuthenticatedJogosRoute = AuthenticatedJogosRouteImport.update({
+  id: '/jogos',
+  path: '/jogos',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedFinancasRoute = AuthenticatedFinancasRouteImport.update({
-  id: '/financas',
-  path: '/financas',
+const AuthenticatedPcRoute = AuthenticatedPcRouteImport.update({
+  id: '/pc',
+  path: '/pc',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedPtIndexRoute = AuthenticatedPtIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthenticatedPtRoute,
+const AuthenticatedPtRoute = AuthenticatedPtRouteImport.update({
+  id: '/pt',
+  path: '/pt',
+  getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedJogosIndexRoute = AuthenticatedJogosIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthenticatedJogosRoute,
-} as any)
-const AuthenticatedImobiliarioIndexRoute =
-  AuthenticatedImobiliarioIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedImobiliarioRoute,
-  } as any)
 const AuthenticatedFinancasIndexRoute =
   AuthenticatedFinancasIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => AuthenticatedFinancasRoute,
-  } as any)
-const ApiPublicImoveisScrapeRoute = ApiPublicImoveisScrapeRouteImport.update({
-  id: '/api/public/imoveis-scrape',
-  path: '/api/public/imoveis-scrape',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedPtTrainingsRoute =
-  AuthenticatedPtTrainingsRouteImport.update({
-    id: '/trainings',
-    path: '/trainings',
-    getParentRoute: () => AuthenticatedPtRoute,
-  } as any)
-const AuthenticatedPtReportsRoute = AuthenticatedPtReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => AuthenticatedPtRoute,
-} as any)
-const AuthenticatedPtPaymentsRoute = AuthenticatedPtPaymentsRouteImport.update({
-  id: '/payments',
-  path: '/payments',
-  getParentRoute: () => AuthenticatedPtRoute,
-} as any)
-const AuthenticatedPtClientsRoute = AuthenticatedPtClientsRouteImport.update({
-  id: '/clients',
-  path: '/clients',
-  getParentRoute: () => AuthenticatedPtRoute,
-} as any)
-const AuthenticatedJogosQuickstopRoute =
-  AuthenticatedJogosQuickstopRouteImport.update({
-    id: '/quickstop',
-    path: '/quickstop',
-    getParentRoute: () => AuthenticatedJogosRoute,
-  } as any)
-const AuthenticatedJogosMarvelRoute =
-  AuthenticatedJogosMarvelRouteImport.update({
-    id: '/marvel',
-    path: '/marvel',
-    getParentRoute: () => AuthenticatedJogosRoute,
-  } as any)
-const AuthenticatedJogosAlbumRoute = AuthenticatedJogosAlbumRouteImport.update({
-  id: '/album',
-  path: '/album',
-  getParentRoute: () => AuthenticatedJogosRoute,
-} as any)
-const AuthenticatedImobiliarioConfigRoute =
-  AuthenticatedImobiliarioConfigRouteImport.update({
-    id: '/config',
-    path: '/config',
-    getParentRoute: () => AuthenticatedImobiliarioRoute,
-  } as any)
-const AuthenticatedFinancasVariaveisRoute =
-  AuthenticatedFinancasVariaveisRouteImport.update({
-    id: '/variaveis',
-    path: '/variaveis',
-    getParentRoute: () => AuthenticatedFinancasRoute,
-  } as any)
-const AuthenticatedFinancasFixasRoute =
-  AuthenticatedFinancasFixasRouteImport.update({
-    id: '/fixas',
-    path: '/fixas',
-    getParentRoute: () => AuthenticatedFinancasRoute,
-  } as any)
-const AuthenticatedFinancasDividasRoute =
-  AuthenticatedFinancasDividasRouteImport.update({
-    id: '/dividas',
-    path: '/dividas',
-    getParentRoute: () => AuthenticatedFinancasRoute,
-  } as any)
-const AuthenticatedFinancasCreditosRoute =
-  AuthenticatedFinancasCreditosRouteImport.update({
-    id: '/creditos',
-    path: '/creditos',
     getParentRoute: () => AuthenticatedFinancasRoute,
   } as any)
 const AuthenticatedFinancasCategoriasRoute =
@@ -177,6 +94,95 @@ const AuthenticatedFinancasCategoriasRoute =
     path: '/categorias',
     getParentRoute: () => AuthenticatedFinancasRoute,
   } as any)
+const AuthenticatedFinancasCreditosRoute =
+  AuthenticatedFinancasCreditosRouteImport.update({
+    id: '/creditos',
+    path: '/creditos',
+    getParentRoute: () => AuthenticatedFinancasRoute,
+  } as any)
+const AuthenticatedFinancasDividasRoute =
+  AuthenticatedFinancasDividasRouteImport.update({
+    id: '/dividas',
+    path: '/dividas',
+    getParentRoute: () => AuthenticatedFinancasRoute,
+  } as any)
+const AuthenticatedFinancasFixasRoute =
+  AuthenticatedFinancasFixasRouteImport.update({
+    id: '/fixas',
+    path: '/fixas',
+    getParentRoute: () => AuthenticatedFinancasRoute,
+  } as any)
+const AuthenticatedFinancasVariaveisRoute =
+  AuthenticatedFinancasVariaveisRouteImport.update({
+    id: '/variaveis',
+    path: '/variaveis',
+    getParentRoute: () => AuthenticatedFinancasRoute,
+  } as any)
+const AuthenticatedImobiliarioIndexRoute =
+  AuthenticatedImobiliarioIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedImobiliarioRoute,
+  } as any)
+const AuthenticatedImobiliarioConfigRoute =
+  AuthenticatedImobiliarioConfigRouteImport.update({
+    id: '/config',
+    path: '/config',
+    getParentRoute: () => AuthenticatedImobiliarioRoute,
+  } as any)
+const AuthenticatedJogosIndexRoute = AuthenticatedJogosIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedJogosRoute,
+} as any)
+const AuthenticatedJogosAlbumRoute = AuthenticatedJogosAlbumRouteImport.update({
+  id: '/album',
+  path: '/album',
+  getParentRoute: () => AuthenticatedJogosRoute,
+} as any)
+const AuthenticatedJogosMarvelRoute =
+  AuthenticatedJogosMarvelRouteImport.update({
+    id: '/marvel',
+    path: '/marvel',
+    getParentRoute: () => AuthenticatedJogosRoute,
+  } as any)
+const AuthenticatedJogosQuickstopRoute =
+  AuthenticatedJogosQuickstopRouteImport.update({
+    id: '/quickstop',
+    path: '/quickstop',
+    getParentRoute: () => AuthenticatedJogosRoute,
+  } as any)
+const AuthenticatedPtIndexRoute = AuthenticatedPtIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedPtRoute,
+} as any)
+const AuthenticatedPtClientsRoute = AuthenticatedPtClientsRouteImport.update({
+  id: '/clients',
+  path: '/clients',
+  getParentRoute: () => AuthenticatedPtRoute,
+} as any)
+const AuthenticatedPtPaymentsRoute = AuthenticatedPtPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AuthenticatedPtRoute,
+} as any)
+const AuthenticatedPtReportsRoute = AuthenticatedPtReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AuthenticatedPtRoute,
+} as any)
+const AuthenticatedPtTrainingsRoute =
+  AuthenticatedPtTrainingsRouteImport.update({
+    id: '/trainings',
+    path: '/trainings',
+    getParentRoute: () => AuthenticatedPtRoute,
+  } as any)
+const ApiPublicImoveisScrapeRoute = ApiPublicImoveisScrapeRouteImport.update({
+  id: '/api/public/imoveis-scrape',
+  path: '/api/public/imoveis-scrape',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/hub': typeof AuthenticatedHubRoute
   '/imobiliario': typeof AuthenticatedImobiliarioRouteWithChildren
   '/jogos': typeof AuthenticatedJogosRouteWithChildren
+  '/pc': typeof AuthenticatedPcRoute
   '/pt': typeof AuthenticatedPtRouteWithChildren
   '/financas/categorias': typeof AuthenticatedFinancasCategoriasRoute
   '/financas/creditos': typeof AuthenticatedFinancasCreditosRoute
@@ -208,6 +215,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/hub': typeof AuthenticatedHubRoute
+  '/pc': typeof AuthenticatedPcRoute
   '/': typeof AuthenticatedIndexRoute
   '/financas/categorias': typeof AuthenticatedFinancasCategoriasRoute
   '/financas/creditos': typeof AuthenticatedFinancasCreditosRoute
@@ -236,6 +244,7 @@ export interface FileRoutesById {
   '/_authenticated/hub': typeof AuthenticatedHubRoute
   '/_authenticated/imobiliario': typeof AuthenticatedImobiliarioRouteWithChildren
   '/_authenticated/jogos': typeof AuthenticatedJogosRouteWithChildren
+  '/_authenticated/pc': typeof AuthenticatedPcRoute
   '/_authenticated/pt': typeof AuthenticatedPtRouteWithChildren
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/financas/categorias': typeof AuthenticatedFinancasCategoriasRoute
@@ -266,6 +275,7 @@ export interface FileRouteTypes {
     | '/hub'
     | '/imobiliario'
     | '/jogos'
+    | '/pc'
     | '/pt'
     | '/financas/categorias'
     | '/financas/creditos'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
   to:
     | '/login'
     | '/hub'
+    | '/pc'
     | '/'
     | '/financas/categorias'
     | '/financas/creditos'
@@ -316,6 +327,7 @@ export interface FileRouteTypes {
     | '/_authenticated/hub'
     | '/_authenticated/imobiliario'
     | '/_authenticated/jogos'
+    | '/_authenticated/pc'
     | '/_authenticated/pt'
     | '/_authenticated/'
     | '/_authenticated/financas/categorias'
@@ -346,18 +358,18 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/': {
@@ -367,25 +379,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/pt': {
-      id: '/_authenticated/pt'
-      path: '/pt'
-      fullPath: '/pt'
-      preLoaderRoute: typeof AuthenticatedPtRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/jogos': {
-      id: '/_authenticated/jogos'
-      path: '/jogos'
-      fullPath: '/jogos'
-      preLoaderRoute: typeof AuthenticatedJogosRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    }
-    '/_authenticated/imobiliario': {
-      id: '/_authenticated/imobiliario'
-      path: '/imobiliario'
-      fullPath: '/imobiliario'
-      preLoaderRoute: typeof AuthenticatedImobiliarioRouteImport
+    '/_authenticated/financas': {
+      id: '/_authenticated/financas'
+      path: '/financas'
+      fullPath: '/financas'
+      preLoaderRoute: typeof AuthenticatedFinancasRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/hub': {
@@ -395,33 +393,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHubRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/financas': {
-      id: '/_authenticated/financas'
-      path: '/financas'
-      fullPath: '/financas'
-      preLoaderRoute: typeof AuthenticatedFinancasRouteImport
+    '/_authenticated/imobiliario': {
+      id: '/_authenticated/imobiliario'
+      path: '/imobiliario'
+      fullPath: '/imobiliario'
+      preLoaderRoute: typeof AuthenticatedImobiliarioRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/pt/': {
-      id: '/_authenticated/pt/'
-      path: '/'
-      fullPath: '/pt/'
-      preLoaderRoute: typeof AuthenticatedPtIndexRouteImport
-      parentRoute: typeof AuthenticatedPtRoute
+    '/_authenticated/jogos': {
+      id: '/_authenticated/jogos'
+      path: '/jogos'
+      fullPath: '/jogos'
+      preLoaderRoute: typeof AuthenticatedJogosRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/jogos/': {
-      id: '/_authenticated/jogos/'
-      path: '/'
-      fullPath: '/jogos/'
-      preLoaderRoute: typeof AuthenticatedJogosIndexRouteImport
-      parentRoute: typeof AuthenticatedJogosRoute
+    '/_authenticated/pc': {
+      id: '/_authenticated/pc'
+      path: '/pc'
+      fullPath: '/pc'
+      preLoaderRoute: typeof AuthenticatedPcRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/imobiliario/': {
-      id: '/_authenticated/imobiliario/'
-      path: '/'
-      fullPath: '/imobiliario/'
-      preLoaderRoute: typeof AuthenticatedImobiliarioIndexRouteImport
-      parentRoute: typeof AuthenticatedImobiliarioRoute
+    '/_authenticated/pt': {
+      id: '/_authenticated/pt'
+      path: '/pt'
+      fullPath: '/pt'
+      preLoaderRoute: typeof AuthenticatedPtRouteImport
+      parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/financas/': {
       id: '/_authenticated/financas/'
@@ -430,88 +428,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFinancasIndexRouteImport
       parentRoute: typeof AuthenticatedFinancasRoute
     }
-    '/api/public/imoveis-scrape': {
-      id: '/api/public/imoveis-scrape'
-      path: '/api/public/imoveis-scrape'
-      fullPath: '/api/public/imoveis-scrape'
-      preLoaderRoute: typeof ApiPublicImoveisScrapeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/pt/trainings': {
-      id: '/_authenticated/pt/trainings'
-      path: '/trainings'
-      fullPath: '/pt/trainings'
-      preLoaderRoute: typeof AuthenticatedPtTrainingsRouteImport
-      parentRoute: typeof AuthenticatedPtRoute
-    }
-    '/_authenticated/pt/reports': {
-      id: '/_authenticated/pt/reports'
-      path: '/reports'
-      fullPath: '/pt/reports'
-      preLoaderRoute: typeof AuthenticatedPtReportsRouteImport
-      parentRoute: typeof AuthenticatedPtRoute
-    }
-    '/_authenticated/pt/payments': {
-      id: '/_authenticated/pt/payments'
-      path: '/payments'
-      fullPath: '/pt/payments'
-      preLoaderRoute: typeof AuthenticatedPtPaymentsRouteImport
-      parentRoute: typeof AuthenticatedPtRoute
-    }
-    '/_authenticated/pt/clients': {
-      id: '/_authenticated/pt/clients'
-      path: '/clients'
-      fullPath: '/pt/clients'
-      preLoaderRoute: typeof AuthenticatedPtClientsRouteImport
-      parentRoute: typeof AuthenticatedPtRoute
-    }
-    '/_authenticated/jogos/quickstop': {
-      id: '/_authenticated/jogos/quickstop'
-      path: '/quickstop'
-      fullPath: '/jogos/quickstop'
-      preLoaderRoute: typeof AuthenticatedJogosQuickstopRouteImport
-      parentRoute: typeof AuthenticatedJogosRoute
-    }
-    '/_authenticated/jogos/marvel': {
-      id: '/_authenticated/jogos/marvel'
-      path: '/marvel'
-      fullPath: '/jogos/marvel'
-      preLoaderRoute: typeof AuthenticatedJogosMarvelRouteImport
-      parentRoute: typeof AuthenticatedJogosRoute
-    }
-    '/_authenticated/jogos/album': {
-      id: '/_authenticated/jogos/album'
-      path: '/album'
-      fullPath: '/jogos/album'
-      preLoaderRoute: typeof AuthenticatedJogosAlbumRouteImport
-      parentRoute: typeof AuthenticatedJogosRoute
-    }
-    '/_authenticated/imobiliario/config': {
-      id: '/_authenticated/imobiliario/config'
-      path: '/config'
-      fullPath: '/imobiliario/config'
-      preLoaderRoute: typeof AuthenticatedImobiliarioConfigRouteImport
-      parentRoute: typeof AuthenticatedImobiliarioRoute
-    }
-    '/_authenticated/financas/variaveis': {
-      id: '/_authenticated/financas/variaveis'
-      path: '/variaveis'
-      fullPath: '/financas/variaveis'
-      preLoaderRoute: typeof AuthenticatedFinancasVariaveisRouteImport
-      parentRoute: typeof AuthenticatedFinancasRoute
-    }
-    '/_authenticated/financas/fixas': {
-      id: '/_authenticated/financas/fixas'
-      path: '/fixas'
-      fullPath: '/financas/fixas'
-      preLoaderRoute: typeof AuthenticatedFinancasFixasRouteImport
-      parentRoute: typeof AuthenticatedFinancasRoute
-    }
-    '/_authenticated/financas/dividas': {
-      id: '/_authenticated/financas/dividas'
-      path: '/dividas'
-      fullPath: '/financas/dividas'
-      preLoaderRoute: typeof AuthenticatedFinancasDividasRouteImport
+    '/_authenticated/financas/categorias': {
+      id: '/_authenticated/financas/categorias'
+      path: '/categorias'
+      fullPath: '/financas/categorias'
+      preLoaderRoute: typeof AuthenticatedFinancasCategoriasRouteImport
       parentRoute: typeof AuthenticatedFinancasRoute
     }
     '/_authenticated/financas/creditos': {
@@ -521,12 +442,110 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFinancasCreditosRouteImport
       parentRoute: typeof AuthenticatedFinancasRoute
     }
-    '/_authenticated/financas/categorias': {
-      id: '/_authenticated/financas/categorias'
-      path: '/categorias'
-      fullPath: '/financas/categorias'
-      preLoaderRoute: typeof AuthenticatedFinancasCategoriasRouteImport
+    '/_authenticated/financas/dividas': {
+      id: '/_authenticated/financas/dividas'
+      path: '/dividas'
+      fullPath: '/financas/dividas'
+      preLoaderRoute: typeof AuthenticatedFinancasDividasRouteImport
       parentRoute: typeof AuthenticatedFinancasRoute
+    }
+    '/_authenticated/financas/fixas': {
+      id: '/_authenticated/financas/fixas'
+      path: '/fixas'
+      fullPath: '/financas/fixas'
+      preLoaderRoute: typeof AuthenticatedFinancasFixasRouteImport
+      parentRoute: typeof AuthenticatedFinancasRoute
+    }
+    '/_authenticated/financas/variaveis': {
+      id: '/_authenticated/financas/variaveis'
+      path: '/variaveis'
+      fullPath: '/financas/variaveis'
+      preLoaderRoute: typeof AuthenticatedFinancasVariaveisRouteImport
+      parentRoute: typeof AuthenticatedFinancasRoute
+    }
+    '/_authenticated/imobiliario/': {
+      id: '/_authenticated/imobiliario/'
+      path: '/'
+      fullPath: '/imobiliario/'
+      preLoaderRoute: typeof AuthenticatedImobiliarioIndexRouteImport
+      parentRoute: typeof AuthenticatedImobiliarioRoute
+    }
+    '/_authenticated/imobiliario/config': {
+      id: '/_authenticated/imobiliario/config'
+      path: '/config'
+      fullPath: '/imobiliario/config'
+      preLoaderRoute: typeof AuthenticatedImobiliarioConfigRouteImport
+      parentRoute: typeof AuthenticatedImobiliarioRoute
+    }
+    '/_authenticated/jogos/': {
+      id: '/_authenticated/jogos/'
+      path: '/'
+      fullPath: '/jogos/'
+      preLoaderRoute: typeof AuthenticatedJogosIndexRouteImport
+      parentRoute: typeof AuthenticatedJogosRoute
+    }
+    '/_authenticated/jogos/album': {
+      id: '/_authenticated/jogos/album'
+      path: '/album'
+      fullPath: '/jogos/album'
+      preLoaderRoute: typeof AuthenticatedJogosAlbumRouteImport
+      parentRoute: typeof AuthenticatedJogosRoute
+    }
+    '/_authenticated/jogos/marvel': {
+      id: '/_authenticated/jogos/marvel'
+      path: '/marvel'
+      fullPath: '/jogos/marvel'
+      preLoaderRoute: typeof AuthenticatedJogosMarvelRouteImport
+      parentRoute: typeof AuthenticatedJogosRoute
+    }
+    '/_authenticated/jogos/quickstop': {
+      id: '/_authenticated/jogos/quickstop'
+      path: '/quickstop'
+      fullPath: '/jogos/quickstop'
+      preLoaderRoute: typeof AuthenticatedJogosQuickstopRouteImport
+      parentRoute: typeof AuthenticatedJogosRoute
+    }
+    '/_authenticated/pt/': {
+      id: '/_authenticated/pt/'
+      path: '/'
+      fullPath: '/pt/'
+      preLoaderRoute: typeof AuthenticatedPtIndexRouteImport
+      parentRoute: typeof AuthenticatedPtRoute
+    }
+    '/_authenticated/pt/clients': {
+      id: '/_authenticated/pt/clients'
+      path: '/clients'
+      fullPath: '/pt/clients'
+      preLoaderRoute: typeof AuthenticatedPtClientsRouteImport
+      parentRoute: typeof AuthenticatedPtRoute
+    }
+    '/_authenticated/pt/payments': {
+      id: '/_authenticated/pt/payments'
+      path: '/payments'
+      fullPath: '/pt/payments'
+      preLoaderRoute: typeof AuthenticatedPtPaymentsRouteImport
+      parentRoute: typeof AuthenticatedPtRoute
+    }
+    '/_authenticated/pt/reports': {
+      id: '/_authenticated/pt/reports'
+      path: '/reports'
+      fullPath: '/pt/reports'
+      preLoaderRoute: typeof AuthenticatedPtReportsRouteImport
+      parentRoute: typeof AuthenticatedPtRoute
+    }
+    '/_authenticated/pt/trainings': {
+      id: '/_authenticated/pt/trainings'
+      path: '/trainings'
+      fullPath: '/pt/trainings'
+      preLoaderRoute: typeof AuthenticatedPtTrainingsRouteImport
+      parentRoute: typeof AuthenticatedPtRoute
+    }
+    '/api/public/imoveis-scrape': {
+      id: '/api/public/imoveis-scrape'
+      path: '/api/public/imoveis-scrape'
+      fullPath: '/api/public/imoveis-scrape'
+      preLoaderRoute: typeof ApiPublicImoveisScrapeRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -612,6 +631,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedHubRoute: typeof AuthenticatedHubRoute
   AuthenticatedImobiliarioRoute: typeof AuthenticatedImobiliarioRouteWithChildren
   AuthenticatedJogosRoute: typeof AuthenticatedJogosRouteWithChildren
+  AuthenticatedPcRoute: typeof AuthenticatedPcRoute
   AuthenticatedPtRoute: typeof AuthenticatedPtRouteWithChildren
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
@@ -621,6 +641,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedHubRoute: AuthenticatedHubRoute,
   AuthenticatedImobiliarioRoute: AuthenticatedImobiliarioRouteWithChildren,
   AuthenticatedJogosRoute: AuthenticatedJogosRouteWithChildren,
+  AuthenticatedPcRoute: AuthenticatedPcRoute,
   AuthenticatedPtRoute: AuthenticatedPtRouteWithChildren,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }

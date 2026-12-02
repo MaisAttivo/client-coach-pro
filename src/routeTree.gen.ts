@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedCasaRouteImport } from './routes/_authenticated/casa'
 import { Route as AuthenticatedFinancasRouteImport } from './routes/_authenticated/financas'
 import { Route as AuthenticatedHubRouteImport } from './routes/_authenticated/hub'
 import { Route as AuthenticatedImobiliarioRouteImport } from './routes/_authenticated/imobiliario'
@@ -49,6 +50,11 @@ const LoginRoute = LoginRouteImport.update({
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedCasaRoute = AuthenticatedCasaRouteImport.update({
+  id: '/casa',
+  path: '/casa',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedFinancasRoute = AuthenticatedFinancasRouteImport.update({
@@ -187,6 +193,7 @@ const ApiPublicImoveisScrapeRoute = ApiPublicImoveisScrapeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/login': typeof LoginRoute
+  '/casa': typeof AuthenticatedCasaRoute
   '/financas': typeof AuthenticatedFinancasRouteWithChildren
   '/hub': typeof AuthenticatedHubRoute
   '/imobiliario': typeof AuthenticatedImobiliarioRouteWithChildren
@@ -214,6 +221,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
+  '/casa': typeof AuthenticatedCasaRoute
   '/hub': typeof AuthenticatedHubRoute
   '/pc': typeof AuthenticatedPcRoute
   '/': typeof AuthenticatedIndexRoute
@@ -240,6 +248,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/login': typeof LoginRoute
+  '/_authenticated/casa': typeof AuthenticatedCasaRoute
   '/_authenticated/financas': typeof AuthenticatedFinancasRouteWithChildren
   '/_authenticated/hub': typeof AuthenticatedHubRoute
   '/_authenticated/imobiliario': typeof AuthenticatedImobiliarioRouteWithChildren
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/login'
+    | '/casa'
     | '/financas'
     | '/hub'
     | '/imobiliario'
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
+    | '/casa'
     | '/hub'
     | '/pc'
     | '/'
@@ -323,6 +334,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_authenticated'
     | '/login'
+    | '/_authenticated/casa'
     | '/_authenticated/financas'
     | '/_authenticated/hub'
     | '/_authenticated/imobiliario'
@@ -377,6 +389,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/casa': {
+      id: '/_authenticated/casa'
+      path: '/casa'
+      fullPath: '/casa'
+      preLoaderRoute: typeof AuthenticatedCasaRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/financas': {
@@ -627,6 +646,7 @@ const AuthenticatedPtRouteWithChildren = AuthenticatedPtRoute._addFileChildren(
 )
 
 interface AuthenticatedRouteChildren {
+  AuthenticatedCasaRoute: typeof AuthenticatedCasaRoute
   AuthenticatedFinancasRoute: typeof AuthenticatedFinancasRouteWithChildren
   AuthenticatedHubRoute: typeof AuthenticatedHubRoute
   AuthenticatedImobiliarioRoute: typeof AuthenticatedImobiliarioRouteWithChildren
@@ -637,6 +657,7 @@ interface AuthenticatedRouteChildren {
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedCasaRoute: AuthenticatedCasaRoute,
   AuthenticatedFinancasRoute: AuthenticatedFinancasRouteWithChildren,
   AuthenticatedHubRoute: AuthenticatedHubRoute,
   AuthenticatedImobiliarioRoute: AuthenticatedImobiliarioRouteWithChildren,

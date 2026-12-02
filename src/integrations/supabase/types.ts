@@ -14,6 +14,52 @@ export type Database = {
   }
   public: {
     Tables: {
+      casa_despesas: {
+        Row: {
+          categoria: string | null
+          created_at: string
+          data: string
+          descricao: string
+          id: string
+          notas: string | null
+          owner_id: string
+          pago_por: string
+          para_quem: string
+          tipo: string
+          updated_at: string
+          valor: number
+        }
+        ComputedFields: never
+        Insert: {
+          categoria?: string | null
+          created_at?: string
+          data?: string
+          descricao?: string
+          id?: string
+          notas?: string | null
+          owner_id: string
+          pago_por?: string
+          para_quem?: string
+          tipo?: string
+          updated_at?: string
+          valor?: number
+        }
+        Update: {
+          categoria?: string | null
+          created_at?: string
+          data?: string
+          descricao?: string
+          id?: string
+          notas?: string | null
+          owner_id?: string
+          pago_por?: string
+          para_quem?: string
+          tipo?: string
+          updated_at?: string
+          valor?: number
+        }
+        Relationships: []
+      }
       config_imoveis: {
         Row: {
           created_at: string

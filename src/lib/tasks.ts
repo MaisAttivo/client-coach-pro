@@ -11,6 +11,7 @@ export const SISTEMAS = [
   { id: "financas", label: "Finanças" },
   { id: "imobiliario", label: "Imobiliário" },
   { id: "pc", label: "PC Componentes" },
+  { id: "casa", label: "Casa Nova" },
   { id: "jogos", label: "Jogos" },
   { id: "pessoal", label: "Pessoal" },
 ] as const;

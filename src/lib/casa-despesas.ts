@@ -5,7 +5,7 @@ export type CasaDespesa = Database["public"]["Tables"]["casa_despesas"]["Row"];
 export type Pagador = "eu" | "ela" | "conjunto";
 export type ParaQuem = "ambos" | "eu" | "ela";
 
-export const PARCEIRA = "Namorada";
+export const PARCEIRA = "Erica";
 export const PAGADORES: { id: Pagador; label: string }[] = [
   { id: "eu", label: "Eu" },
   { id: "ela", label: PARCEIRA },
@@ -14,7 +14,7 @@ export const PAGADORES: { id: Pagador; label: string }[] = [
 export const PARA_QUEM: { id: ParaQuem; label: string }[] = [
   { id: "ambos", label: "Os dois (50/50)" },
   { id: "eu", label: "Só para mim" },
-  { id: "ela", label: `Só para a ${PARCEIRA.toLowerCase()}` },
+  { id: "ela", label: `Só para a ${PARCEIRA}` },
 ];
 export const CATEGORIAS = ["Móveis", "Eletrodomésticos", "Obras", "Decoração", "Mudança", "Cozinha", "Contratos", "Outros"];
 

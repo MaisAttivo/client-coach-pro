@@ -50,7 +50,7 @@ function CasaPage() {
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [list]);
 
-  const saldoTxt = s.saldo === 0 ? "Contas certas" : s.saldo > 0 ? `${PARCEIRA} deve-te` : `Deves à ${PARCEIRA.toLowerCase()}`;
+  const saldoTxt = s.saldo === 0 ? "Contas certas" : s.saldo > 0 ? `${PARCEIRA} deve-te` : `Deves à ${PARCEIRA}`;
 
   return (
     <div className="min-h-screen bg-background">
@@ -73,7 +73,7 @@ function CasaPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
           <Stat label="Total gasto" value={s.total} />
           <Stat label="Pago por mim" value={s.eu} />
-          <Stat label={`Pago ${PARCEIRA.toLowerCase()}`} value={s.ela} />
+          <Stat label={`Pago pela ${PARCEIRA}`} value={s.ela} />
           <Stat label="Conta conjunta" value={s.conjunto} />
         </div>
 
@@ -113,7 +113,7 @@ function CasaPage() {
               <li key={x.id} className="bg-surface border border-border rounded-xl px-3 py-3 flex items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-sm truncate">
-                    {x.tipo === "acerto" ? (x.pago_por === "eu" ? `Paguei à ${PARCEIRA.toLowerCase()}` : `${PARCEIRA} pagou-me`) : x.descricao || "Despesa"}
+                    {x.tipo === "acerto" ? (x.pago_por === "eu" ? `Paguei à ${PARCEIRA}` : `${PARCEIRA} pagou-me`) : x.descricao || "Despesa"}
                   </p>
                   <p className="text-[11px] text-muted-foreground truncate">
                     {fmtDate(x.data)}

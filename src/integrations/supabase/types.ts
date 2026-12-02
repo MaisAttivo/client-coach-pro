@@ -31,6 +31,7 @@ export type Database = {
           updated_at: string
           zona: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dias_recentes?: number
@@ -78,6 +79,7 @@ export type Database = {
           tipo: Database["public"]["Enums"]["fin_tipo"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cor?: string
           created_at?: string
@@ -123,6 +125,7 @@ export type Database = {
           valor_em_divida: number
           valor_total: number
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           categoria_id?: string | null
@@ -178,6 +181,7 @@ export type Database = {
           valor: number
           valor_pago: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data?: string
@@ -230,6 +234,7 @@ export type Database = {
           valor_anual: number | null
           valor_mensal: number
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           categoria_id?: string | null
@@ -291,6 +296,7 @@ export type Database = {
           updated_at: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           categoria_id?: string | null
           created_at?: string
@@ -363,6 +369,7 @@ export type Database = {
           url: string
           visto: boolean
         }
+        ComputedFields: never
         Insert: {
           area?: number | null
           created_at?: string
@@ -413,6 +420,7 @@ export type Database = {
           watched_at: string | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           episode?: number | null
@@ -461,6 +469,7 @@ export type Database = {
           preco_venda: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data?: string
@@ -494,6 +503,7 @@ export type Database = {
           owner_id: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data?: string
@@ -543,6 +553,7 @@ export type Database = {
           valor_ginasio_por_treino: number
           valor_recebido: number
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -618,6 +629,7 @@ export type Database = {
           valor_pago: number
           valor_pt: number
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -661,6 +673,7 @@ export type Database = {
           notas: string | null
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -703,6 +716,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           done?: boolean
@@ -748,6 +762,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
